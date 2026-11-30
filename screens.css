@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Telas
+   ========================================================================== */
+
+/* ---------- Mapa (reutilizado nas telas 02, 04 e 05) ---------- */
+.map {
+  position: relative;
+  overflow: hidden;
+  background: #e8eaed url("../assets/img/map.jpg") center / cover no-repeat;
+}
+.map__car { position: absolute; width: 38px; transform: translate(-50%, -50%); }
+.map__dot { position: absolute; width: 15px; height: 15px; border-radius: 50%; background: var(--blue); transform: translate(-50%, -50%); box-shadow: 0 0 0 4px rgba(39, 110, 241, 0.2); }
+.map__marker { position: absolute; width: 16px; height: 16px; background: var(--black); display: grid; place-items: center; transform: translate(-50%, -50%); }
+.map__marker::after { content: ""; width: 4px; height: 4px; background: var(--white); }
+.map__marker--round, .map__marker--round::after { border-radius: 50%; }
+
+.bubble {
+  position: absolute; display: flex; align-items: center; height: 46px;
+  background: var(--white); box-shadow: var(--shadow-float); font-size: 15px; white-space: nowrap;
+}
+.bubble__eta { align-self: stretch; width: 46px; display: grid; place-content: center; text-align: center; background: var(--black); color: var(--white); font-size: 18px; line-height: 1; }
+.bubble__eta small { display: block; margin-top: 3px; font-size: 10px; font-weight: 300; }
+.bubble span:not(.bubble__eta) { padding: 0 14px; }
+
+/* ==========================================================================
+   01 — Home
+   ========================================================================== */
+.home__tabs { display: flex; gap: 34px; padding: 56px 56px 0; }
+.home__tab { display: flex; align-items: center; gap: 13px; padding-bottom: 8px; border-bottom: 3px solid transparent; font-size: var(--fs-3xl); font-weight: 500; color: var(--gray-500); }
+.home__tab img { width: 49px; height: 40px; object-fit: contain; }
+.home__tab[aria-selected="true"] { color: var(--black); border-color: #2b2b2b; }
+
+.home__search {
+  display: flex; align-items: center; gap: 14px;
+  width: calc(100% - 2 * var(--gutter)); height: 62px; margin: 24px var(--gutter) 0;
+  padding: 0 11px 0 18px;
+  background: var(--gray-100); border-radius: var(--radius-pill);
+}
+.home__search-label { flex: 1; font-size: var(--fs-2xl); font-weight: 600; color: var(--gray-600); text-align: left; }
+.home__search-sep { width: 1px; height: 46px; background: rgba(0, 0, 0, 0.06); }
+
+.recents { padding: 18px var(--gutter) 0; }
+.recents li { padding: 18px 0; }
+.recents li + li { border-top: 1px solid var(--gray-200); margin-left: 65px; padding-left: 0; }
+.recents li + li .row { margin-left: -65px; }
+
+.suggestions { display: flex; gap: 20px; margin-top: 24px; padding: 0 2px; }
+.suggestion {
+  flex: 1; aspect-ratio: 1; max-width: 121px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 12px 0 11px; background: var(--gray-100); border-radius: var(--radius-card);
+  font-size: var(--fs-xs); font-weight: 500;
+}
+.suggestion img { width: 73px; height: 73px; object-fit: contain; }
+
+.ways { display: flex; gap: 19px; margin-top: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 2px; }
+.ways::-webkit-scrollbar { display: none; }
+.way { flex: none; scroll-snap-align: start; }
+.way--wide { width: 255px; }
+.way--narrow { width: 146px; }
+.way__art { height: 133px; border-radius: var(--radius-card); overflow: hidden; background: var(--placeholder); position: relative; }
+.way__art img { width: 100%; height: 100%; object-fit: cover; }
+.way__art--promo { background: #081270; }
+.way__title { display: flex; align-items: center; gap: 12px; margin-top: 22px; font-size: var(--fs-lg); font-weight: 500; }
+.way__title .icon { width: 14px; height: 14px; }
+.way__sub { margin-top: 10px; font-size: var(--fs-sm); color: var(--gray-600); }
+
+/* ilustração simples (substitui o vetor "Hero" do Figma) */
+.promo-art { position: absolute; inset: 0; }
+.promo-art__blob { position: absolute; left: -20px; top: 18px; width: 150px; height: 150px; border-radius: 50%; background: #ffe1de; }
+.promo-art__pin { position: absolute; width: 22px; height: 22px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #e85c4a; }
+.promo-art__pin::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #ffe1de; }
+.promo-art img { position: absolute; left: 4px; bottom: -4px; width: 120px; height: auto; object-fit: contain; }
+
+.msg-card { position: relative; height: 187px; margin: 28px 18px 28px; border-radius: 15px; background: var(--navy); color: var(--white); overflow: hidden; }
+.msg-card__title { position: absolute; left: 20px; top: 18px; width: 190px; font-size: var(--fs-2xl); font-weight: 600; line-height: 1.2; }
+.msg-card__btn { position: absolute; left: 20px; bottom: 54px; height: 44px; padding: 0 20px; border-radius: var(--radius-pill); background: var(--white); color: var(--navy); font-size: var(--fs-md); font-weight: 500; }
+.msg-card__art { position: absolute; right: 8px; top: 20px; width: 138px; height: 138px; object-fit: contain; }
+.msg-card__dots { position: absolute; left: 173px; bottom: 15px; display: flex; gap: 10px; }
+.msg-card__dots i { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.44); }
+.msg-card__dots i:first-child { background: var(--lavender); }
+
+/* ==========================================================================
+   03 — Busca / 04 — Paradas (cabeçalho com campos)
+   ========================================================================== */
+.search-head { position: relative; flex: none; background: var(--white); box-shadow: var(--shadow-header); z-index: 3; padding: 0 0 22px; }
+.search-head__top { display: flex; align-items: center; justify-content: center; height: 68px; padding-top: 20px; }
+.search-head__back { position: absolute; left: 12px; top: 18px; }
+.rider { display: flex; align-items: center; gap: 12px; font-size: var(--fs-sm); }
+.rider__avatar { width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd1a6, #f08a5d 55%, #b35a8a); }
+.rider .icon { width: 14px; height: 14px; }
+
+.fields { position: relative; margin: 6px 0 0 63px; width: 300px; display: grid; gap: 11px; }
+.field { display: flex; align-items: center; height: 37px; padding: 0 12px 0 17px; background: var(--gray-50); }
+.field:focus-within { background: var(--gray-150); }
+.field input { flex: 1; min-width: 0; font-size: var(--fs-sm); }
+.field input::placeholder { color: var(--gray-500); }
+.fields--stops .field { height: 44px; padding-left: 12px; }
+.fields--stops .field input::placeholder { color: var(--gray-300); }
+.field__clear { width: 22px; height: 22px; color: var(--gray-300); display: grid; place-items: center; }
+.field__clear .icon { width: 16px; height: 16px; }
+
+.route-line { position: absolute; left: -32px; top: 14px; bottom: 14px; width: 8px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.route-line::before { content: ""; position: absolute; left: 3.5px; top: 8px; bottom: 8px; width: 1px; background: var(--gray-300); }
+.route-line i { width: 8px; height: 8px; background: var(--black); position: relative; }
+.route-line i:first-child { border-radius: 50%; }
+.route-line i:last-child { background: var(--gray-300); }
+.route-line--stops i:first-child { background: var(--gray-300); }
+
+.search-head__add { position: absolute; right: 20px; top: 90px; }
+.search-head__hint { margin: 22px 0 0 21px; font-size: var(--fs-sm); color: var(--gray-500); }
+
+.places { padding-bottom: 20px; }
+.place { display: flex; align-items: center; gap: 24px; width: 100%; padding: 16px 21px; border-bottom: 1px solid var(--gray-150); }
+.place:last-child { border-bottom: 0; }
+.place__title { font-size: var(--fs-sm); }
+.place__sub { margin-top: 10px; font-size: 15px; color: var(--gray-350); }
+.places__saved { padding-top: 18px; padding-bottom: 20px; border-bottom: 0; }
+.places__empty { padding: 32px 21px; color: var(--gray-500); }
+
+/* ==========================================================================
+   05 — Escolher local de embarque
+   ========================================================================== */
+.pickup__map { flex: none; height: 457px; }
+.zone-pill {
+  position: absolute; left: 24.5%; top: 196px; width: 65.2%; padding: 15px 15px 16px;
+  background: var(--blue); color: var(--white); border-radius: var(--radius-pill); font-size: var(--fs-sm); line-height: 1.9; text-align: center;
+}
+.zone-line { position: absolute; left: 303px; top: 257px; width: 2px; height: 30px; background: var(--blue); }
+.zone-dot { position: absolute; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); }
+.zone-dot::after { content: ""; width: 6px; height: 6px; background: var(--white); }
+.zone-dot--ring { background: var(--white); border: 2px solid var(--blue); }
+.zone-dot--ring::after { background: var(--blue); }
+
+.pickup__title { padding: 20px 0 16px; text-align: center; font-size: var(--fs-md); font-weight: 500; color: #1e1e1e; border-bottom: 2px solid var(--gray-150); }
+.pickup__place { display: flex; align-items: center; justify-content: space-between; padding: 14px var(--gutter); border-bottom: 2px solid var(--gray-150); font-size: var(--fs-md); font-weight: 500; color: #1e1e1e; }
+.zones { flex: 1; min-height: 120px; overflow-y: auto; background: var(--gray-75); scroll-snap-type: y proximity; scrollbar-width: none; padding: 20px 0 10px; }
+.zones::-webkit-scrollbar { display: none; }
+.zone { display: block; width: 100%; padding: 14px 49px 14px 20px; scroll-snap-align: center; font-size: var(--fs-xl); font-weight: 500; color: var(--gray-500); line-height: 1.4; }
+.zone[aria-checked="true"] { color: var(--blue); padding-left: 49px; }
+.pickup__footer { flex: none; padding: 20px 0; border-top: 2px solid var(--gray-150); background: var(--white); }
+
+/* ==========================================================================
+   02 — Escolher corrida
+   ========================================================================== */
+.rides__map { flex: none; height: 328px; }
+.rides__handle { width: 60px; height: 5px; margin: 10px auto 0; border-radius: 10px; background: var(--placeholder); }
+.rides__notice { padding: 14px 0 18px; text-align: center; font-size: var(--fs-xs); font-weight: 500; color: var(--gray-500); }
+.ride { display: flex; align-items: center; gap: 24px; width: 100%; min-height: 110px; padding: 10px var(--gutter); }
+.ride[aria-checked="true"] { background: var(--gray-100); }
+.ride__img { width: 81px; height: 66px; object-fit: contain; flex: none; }
+.ride__info { flex: 1; min-width: 0; font-size: var(--fs-xs); }
+.ride__name { display: flex; align-items: center; gap: 10px; font-size: var(--fs-xl); font-weight: 600; }
+.ride__seats { display: inline-flex; align-items: center; gap: 3px; font-size: var(--fs-xs); font-weight: 500; }
+.ride__seats .icon { width: 13px; height: 13px; }
+.ride__time { margin-top: 6px; }
+.ride__promo { margin-top: 8px; font-size: var(--fs-sm); font-weight: 600; color: var(--blue); }
+.ride__price { font-size: var(--fs-md); font-weight: 600; white-space: nowrap; }
+.rides__payment { display: flex; align-items: center; gap: 18px; padding: 20px 18px 24px; border-top: 4px solid #f8f8f8; font-size: var(--fs-md); font-weight: 500; }
+.rides__payment img { width: 42px; height: 32px; }
+.rides__payment .icon { width: 16px; height: 16px; }
+.rides__footer { flex: none; padding-bottom: 24px; background: var(--white); }
+
+/* ==========================================================================
+   06 — Modal "Schedule a trip"
+   ========================================================================== */
+.schedule { padding: 43px 0 40px; }
+.schedule__title { padding-bottom: 32px; text-align: center; font-size: var(--fs-4xl); font-weight: 500; border-bottom: 1px solid var(--gray-200); }
+.schedule__row { display: flex; align-items: center; justify-content: space-between; height: 95px; margin: 0 var(--gutter); border-bottom: 1px solid var(--gray-200); font-size: var(--fs-2xl); }
+.schedule__row--time { margin: 0; padding: 0 var(--gutter); border-bottom: 1px solid var(--gray-200); }
+.schedule__sheet-footer { padding-top: 32px; }
+.stepper { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--gray-100); }
+.stepper .icon { width: 18px; height: 18px; }
+
+/* ==========================================================================
+   07 — Minhas viagens
+   ========================================================================== */
+.trips__head { padding: 70px 21px 0; }
+.trips__title { font-size: var(--fs-3xl); font-weight: 600; }
+.trips__tabs { position: relative; display: flex; gap: 0; margin-top: 40px; border-bottom: 1px solid var(--gray-250); }
+.trips__tab { flex: 1; padding: 0 0 18px; text-align: center; font-size: var(--fs-lg); font-weight: 600; color: var(--gray-500); }
+.trips__tab[aria-selected="true"] { color: var(--black); }
+.trips__bar { position: absolute; left: 0; bottom: -1px; width: 33.333%; height: 3px; background: var(--green); transition: transform var(--dur) var(--ease); }
+.trips__list { padding: 30px var(--gutter) 30px; }
+.trips__month { font-size: var(--fs-md); font-weight: 700; }
+.trips__group + .trips__group { margin-top: 34px; padding-top: 34px; border-top: 1px solid var(--gray-250); }
+.trip { display: flex; align-items: flex-start; gap: 17px; padding-top: 24px; }
+.trip__text { flex: 1; min-width: 0; padding-top: 3px; }
+.trip__title { font-size: var(--fs-md); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trip__date { margin-top: 12px; font-size: 15px; color: var(--gray-600); }
+.trip__side { padding-top: 5px; text-align: right; }
+.trip__price { font-size: var(--fs-md); font-weight: 700; }
+.trip__status { margin-top: 8px; font-size: var(--fs-xs); color: var(--gray-600); white-space: nowrap; }
+.trips__empty { padding: 40px 0; color: var(--gray-500); text-align: center; }
+
+/* ---------- Ajustes complementares ---------- */
+.icon-lg { width: 27px; height: 27px; }
+.icon--sm { width: 20px; height: 20px; }
+
+/* Tela 04: marcadores numerados e linha de rota */
+.fields--stops { margin-top: 0; }
+.fields--stops::before { content: ""; position: absolute; left: -29px; top: 22px; bottom: 22px; width: 1px; background: var(--gray-300); }
+.field-wrap { position: relative; }
+.mk { position: absolute; left: -37px; top: 50%; transform: translateY(-50%); z-index: 1; width: 16px; height: 16px; display: grid; place-items: center; font-style: normal; font-size: 12px; color: var(--white); }
+.mk--dot { width: 8px; height: 8px; left: -33px; border-radius: 50%; background: var(--gray-300); }
+.mk--num { background: var(--black); }
+.search-head--stops { padding-bottom: 20px; }
+.search-head--stops .search-head__top { height: 54px; }
+.search-head__add--stops { top: 72px; width: 36px; height: 36px; }
+.stops__done { position: absolute; left: 0; right: 0; bottom: 20px; z-index: 4; }
+.fields--stops .field__clear .icon { width: 18px; height: 18px; }
+
+/* Polimento */
+.field input:focus-visible { outline: none; } /* o próprio .field muda de cor no foco */
+.ride { gap: 16px; }
+.ride__img { width: 72px; }
+.ride__name { white-space: nowrap; }
+.ride__price { font-size: 17px; }

@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Componentes reutilizáveis
+   ========================================================================== */
+
+.icon { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon--fill { fill: currentColor; stroke: none; }
+
+/* ---------- Botão principal (preto, 400x64) ---------- */
+.btn-primary {
+  display: block;
+  width: calc(100% - 2 * var(--gutter));
+  height: 64px;
+  margin: 0 var(--gutter);
+  background: var(--black);
+  color: var(--white);
+  border-radius: var(--radius-btn);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  text-align: center;
+  transition: opacity 0.15s;
+}
+.btn-primary:active { opacity: 0.8; }
+
+/* ---------- Botão circular flutuante (voltar) ---------- */
+.fab-back {
+  position: absolute;
+  top: 20px; left: 20px;
+  width: 57px; height: 57px;
+  display: grid; place-items: center;
+  background: var(--white);
+  border-radius: 50%;
+  box-shadow: var(--shadow-float);
+  z-index: 5;
+}
+.fab-back .icon { width: 26px; height: 26px; }
+
+.icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+.icon-btn--circle { background: var(--gray-100); }
+
+/* ---------- Divisores ---------- */
+.divider { height: 10px; background: var(--gray-100); border: 0; margin: 0; }
+.divider--thin { height: 1px; background: var(--gray-150); }
+.divider--5 { height: 5px; background: var(--gray-150); }
+
+/* ---------- Círculo de ícone (listas) ---------- */
+.avatar {
+  width: 45px; height: 45px; flex: none;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--gray-100);
+}
+.avatar--grey { background: var(--gray-300); color: var(--white); width: 41px; height: 41px; }
+.avatar--soft { background: var(--avatar-bg); width: 48px; height: 48px; }
+
+/* ---------- Item de lista (título + subtítulo) ---------- */
+.row { display: flex; align-items: center; gap: 20px; width: 100%; }
+.row__text { flex: 1; min-width: 0; }
+.row__title { font-size: var(--fs-lg); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row__sub { margin-top: 6px; font-size: var(--fs-sm); color: var(--gray-600); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row__chevron { color: var(--gray-300); width: 18px; height: 18px; }
+
+/* ---------- Seção com título ---------- */
+.section { padding: 24px 18px 28px; }
+.section__head { display: flex; justify-content: space-between; align-items: baseline; }
+.section__title { font-size: var(--fs-xl); font-weight: 500; }
+.section__link { font-size: var(--fs-sm); font-weight: 500; }
+
+/* ---------- Pílula (Now / Search) ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: 12px;
+  height: 40px; padding: 0 14px;
+  background: var(--white);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm); font-weight: 500;
+}
+.pill .icon { width: 20px; height: 20px; }
+.pill--grey { background: var(--gray-100); height: 38px; padding: 0 17px; }
+
+/* ---------- Barra de navegação inferior ---------- */
+.nav {
+  flex: none;
+  height: var(--nav-h);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--white);
+  border-top: 1px solid var(--gray-150);
+}
+.nav__item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font-size: var(--fs-sm); font-weight: 500; color: var(--gray-300);
+}
+.nav__item .icon { width: 24px; height: 24px; }
+.nav__item[aria-current="page"] { color: var(--black); }
+
+/* ---------- Overlay + bottom sheet ---------- */
+.overlay {
+  position: absolute; inset: 0; z-index: 20;
+  background: var(--overlay);
+  animation: fade-in 200ms ease both;
+}
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 21;
+  background: var(--white);
+  animation: sheet-up var(--dur) var(--ease) both;
+}
+.overlay--closing { animation: fade-out 200ms ease both; }
+.sheet--closing { animation: sheet-down 200ms ease both; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes sheet-down { to { transform: translateY(100%); } }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: absolute; left: 50%; bottom: 110px; z-index: 30;
+  transform: translateX(-50%);
+  max-width: calc(100% - 40px);
+  padding: 14px 22px;
+  background: var(--black); color: var(--white);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm); font-weight: 500; text-align: center;
+  animation: fade-in 200ms ease both;
+}
